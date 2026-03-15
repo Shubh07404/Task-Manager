@@ -4,7 +4,7 @@ import { cookies } from 'next/headers';
 
 export const metadata = { title: 'Project ERP Suite Pro', description: 'Enterprise Resource Planning' };
 
-export default async function RootLayout({ children }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
   const token = cookieStore.get('erp_auth_token')?.value;
   const isLoggedIn = !!token;
