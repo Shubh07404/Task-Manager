@@ -13,8 +13,8 @@ export default function DashboardHome() {
         if (!data.error) {
           setStats({
             total: data.length,
-            pending: data.filter(t => t.status !== 'Completed').length,
-            completed: data.filter(t => t.status === 'Completed').length
+            pending: data.filter((t: any) => t.status !== 'Completed').length,
+            completed: data.filter((t: any) => t.status === 'Completed').length
           });
         }
         setIsLoading(false); // Stop loading when data arrives
